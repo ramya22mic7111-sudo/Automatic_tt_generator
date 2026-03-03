@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Select Semester</title>
+</head>
+<body>
+    <h2>Select Semester</h2>
+    <form action="/subjects" method="post">
+    <label>Select Semester:</label>
+    <select name="semester">
+        <th:block th:each="sem : ${semesters}">
+            <option th:text="${sem}" th:value="${sem}"></option>
+        </th:block>
+    </select>
+    <button type="submit">Next</button>
+</form>
+</body>
+</html>

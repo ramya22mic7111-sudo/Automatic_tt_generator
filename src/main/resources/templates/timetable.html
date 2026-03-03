@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Selected Timetable</title></head>
+<body>
+    <h2>Your Selected Subjects & Slots</h2>
+    <table border="1" style="text-align:center;">
+        <thead>
+            <tr><th>Subject</th><th>Lecture (time - venue)</th><th>Lab (day/time - venue)</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="entry : ${timetable.entrySet()}">
+                <td th:text="${entry.key}"></td>
+                <td th:text="${entry.value[0]}"></td>
+                <td th:text="${entry.value[1]}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br/>
+    <a href="/">Add more subjects</a> |
+    <a href="/generateTimetable">Generate Weekly Timetable</a> |
+    <a href="/clear">Clear selections</a>
+</body>
+</html>

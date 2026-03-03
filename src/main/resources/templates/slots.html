@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Select Slots</title>
+    <style>
+        .container { max-width: 800px; margin: 20px auto; padding: 20px; }
+        .slot-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; border-radius: 5px; }
+        select { width: 100%; padding: 8px; margin: 5px 0; }
+        .error { color: red; margin: 10px 0; }
+        .selected { background-color: #e8f5e8; }
+        .clash-warning { color: #d32f2f; font-weight: bold; }
+        .slot-info { font-size: 0.9em; color: #666; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Choose slots for: <span th:text="${subject}">Physics I</span></h2>
+        
+        <div th:if="${error}" class="error" th:text="${error}"></div>
+        
+        <form th:action="@{/addToTimetable}" method="post">
+            <input type="hidden" name="subject" th:value="${subject}">
+            
+            <!-- Lecture Slot Selection -->
+            <div class="slot-section">
+                <h3>Lecture Slot:</h3>
+                <select name="lectureSlot" id="lectureSlot" required>
+                    <option value="">Select Lecture Slot</option>
+                    <option th:each="slot : ${lectureOptions}" 
+                            th:value="${slot}"
+                            th:text="${lectureLabels.get(slot)}"
+                            th:classappend="${#lists.contains(bookedLectureSlots, slot)} ? 'clash-warning' : ''">
+                    </option>
+                </select>
+                <div class="slot-info">Morning slots (8 AM - 1 PM)</div>
+            </div>
+
+            <!-- Lab Slot Selection -->
+            <div class="slot-section">
+                <h3>Lab Slot:</h3>
+                <select name="labSlot" id="labSlot" required>
+                    <option value="">Select Lab Slot</option>
+                    <option th:each="slot : ${labOptions}" 
+                            th:value="${slot}"
+                            th:text="${labLabels.get(slot)}"
+                            th:classappend="${#lists.contains(bookedLabSlots, slot)} ? 'clash-warning' : ''">
+                    </option>
+                </select>
+                <div class="slot-info">Lab blocks (2 consecutive periods)</div>
+            </div>
+
+            <button type="submit">Add to Timetable</button>
+        </form>
+
+        <!-- JavaScript for real-time clash detection -->
+        <script>
+            document.getElementById('lectureSlot').addEventListener('change', function() {
+                checkForClashes();
+            });
+            
+            document.getElementById('labSlot').addEventListener('change', function() {
+                checkForClashes();
+            });
+
+            function checkForClashes() {
+                const lectureSlot = document.getElementById('lectureSlot').value;
+                const labSlot = document.getElementById('labSlot').value;
+                const options = document.querySelectorAll('option');
+                
+                // Reset all options
+                options.forEach(opt => {
+                    opt.classList.remove('clash-warning');
+                    opt.disabled = false;
+                });
+                
+                // Show clash warnings
+                if (lectureSlot) {
+                    options.forEach(opt => {
+                        if (opt.value === lectureSlot && opt.parentElement.id === 'lectureSlot') {
+                            opt.classList.add('clash-warning');
+                        }
+                    });
+                }
+                
+                if (labSlot) {
+                    options.forEach(opt => {
+                        if (opt.value === labSlot && opt.parentElement.id === 'labSlot') {
+                            opt.classList.add('clash-warning');
+                        }
+                    });
+                }
+            }
+        </script>
+    </div>
+</body>
+</html>

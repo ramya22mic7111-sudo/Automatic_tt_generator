@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Weekly Timetable</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #fff; }
+        table { border-collapse: collapse; width:95%; margin: 20px auto; text-align:center; }
+        th, td { border: 1px solid #444; padding: 8px; min-width:100px; }
+        th { background: #004080; color: #fff; }
+        .subject { background: #cce5ff; font-weight: bold; }
+        .lab { background: #d4edda; font-weight: bold; }
+        .empty { background: #f9f9f9; color:#888; }
+        h2 { text-align:center; color:#004080; }
+        .legend { text-align:center; margin-top:10px; }
+        .legend span { padding:6px 12px; margin:0 6px; border-radius:6px; font-weight:bold; }
+    </style>
+</head>
+<body>
+    <h2 th:text="${course}">Generated Timetable</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Day</th>
+                <th th:each="p : ${periods}" th:text="${p}"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="dayEntry : ${weeklySchedule.entrySet()}">
+                <td th:text="${dayEntry.key}"></td>
+                <td th:each="slotEntry : ${dayEntry.value.entrySet()}"
+                    th:text="${slotEntry.value}"
+                    th:classappend="${slotEntry.value.startsWith('[LAB]') ? 'lab' : (slotEntry.value.equals('-') ? 'empty' : 'subject')}">
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="legend" style="text-align:center; margin-top:10px;">
+        <span style="background:#cce5ff;">Theory</span>
+        <span style="background:#d4edda;">Lab</span>
+    </div>
+
+    <div style="text-align:center; margin-top:15px;">
+        <a href="/timetable">Back to selections</a> |
+        <a href="/">Start over</a>
+    </div>
+</body>
+</html>

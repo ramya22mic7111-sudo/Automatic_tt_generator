@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Select Subjects</title>
+</head>
+<body>
+    <h2 th:text="'Select Subjects for ' + ${semester}"></h2>
+
+    <form action="/slots" method="post">
+    <label>Select Subject:</label>
+    <select name="subject">
+        <th:block th:each="sub : ${subjects}">
+            <option th:text="${sub}" th:value="${sub}"></option>
+        </th:block>
+    </select>
+    <button type="submit">Next</button>
+</form>
+    <br>
+    <a href="/viewTimetable">View Timetable</a> | <a href="/">Back</a>
+
+    <p th:text="${message}"></p>
+</body>
+</html>
